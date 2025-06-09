@@ -30,6 +30,7 @@ The original Oric ULA is responsible for managing and refreshing the Oric system
 
 ### DRAM-is-the-RAM mode
 > DRAM-is-the-RAM mode is not yet implemented
+
 In DRAM-is-the-RAM mode, OCULA behaves as the original ULA and uses the motherboard DRAM as the source for creating the display output. No motherboard modifications are needed.   
 
 ### OCULA-is-the-RAM mode
