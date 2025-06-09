@@ -39,6 +39,13 @@ The project has design for a small DIP-16 PCB that can be dropped in for IC8 and
 
 OCULA-is-the-RAM mode has allowed the project to develop faster than otherwise possible, and is the fundation for building advanced on-device development environments including options like extended RAM, breakpoints and tracing. 
 
+## System Reset
+The Oric ULA does not have direct access to the system reset line, but is required to provide minimum two periods of the system clock for the Oric 6502 to properly reset. Unfortunately the original Oric reset circuit design is an RC delay type tuned for only a few micro seconds, and that's before aging capacitors and silicon has degraded it. OCULA has got the boot time down to ca 70uS, but this is not good enough for catching the short reset time of the Orics.
+
+Reset issues is a know problem with Oric computers even with standard ULAs. OCULA's clock start delay makes this even more pronounced, and so far the project has not found a way to get the CPU out of a bad state. For new or restauration builds, it is recommended to make the reset longer than the orignial or install a modern reset circuit.
+
+If the Oric does not start properly at power-on due to the reset issue, a manual reset (available on most expansion devices), IRQ or NMI (button on the underside of Oric computers) will get it working. 
+
 ## OCULA Firmware Update
 > In-device firmware upgrade has not been implemented yet. Normal "Pico style" upgrade is used untill that eventually has been implemented.
 
