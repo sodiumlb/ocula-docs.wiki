@@ -6,7 +6,7 @@
 ## OCULA Device Overview
 OCULA is a device replacement for the HCS10017 uncomitted logic array (ULA) IC used in the Tangerine Oric family of 8-bit computers. It aims to be a low production cost, drop-in replacement with some modern conveniences, in the size and shape of the DIP-40 original. OCULA is part of the OCULA/PIVIC twins project that also targets the Commodore VIC-20 family of computers and with the PIVIC replacement device for the MOS 6560/6561 VIC-I.
 
-![Annotated image of the OCULA Rev 1.1 PCB](https://github.com/sodiumlb/ocula-docs/raw/main/docs/images/ocula_device_overview_annotated_rev_1_1.jpg)
+![Annotated image of the OCULA Rev 1.1 PCB](https://github.com/sodiumlb/ocula-docs/raw/main/docs/images/ocula_device_overview_annotated_1_1.jpg)
 
 ### Feature Details
 * OCULA-is-the-RAM mode
