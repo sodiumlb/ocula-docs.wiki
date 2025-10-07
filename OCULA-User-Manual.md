@@ -16,6 +16,10 @@ OCULA is a device replacement for the HCS10017 uncomitted logic array (ULA) IC u
 
 ### Compatibility
 
+#### LOCI
+* Current OCULA firmware does not have the exact same MAP timing as the original ULA. RV1 adjustment on LOCI may be needed when changing from ULA to OCULA. 
+* Current OCULA firmware does not put the screen data values on the bus that LOCI uses to sniff the display mode. Resuming applications may not work correctly.
+
 ### Hardware Revsions
 
 #### Rev 1.0
