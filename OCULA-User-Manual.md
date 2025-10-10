@@ -61,7 +61,7 @@ Reset issues is a know problem with Oric computers even with standard ULAs. OCUL
 If the Oric does not start properly at power-on due to the reset issue, a manual reset (available on most expansion devices), IRQ or NMI (button on the underside of Oric computers) will get it working.
 
 Other options for securing reliable reset of Oric
-* Increase the reset circuit capacitor (C21 on original Oric 1 motherboards) to e.g. 10uF
+* Increase the reset circuit capacitor (C21 on original Oric 1 motherboards) to e.g. 100uF or 150uF
 * Use LOCI. Starting with firmware version (future), LOCI has the option to reset Oric on power on
 
 
