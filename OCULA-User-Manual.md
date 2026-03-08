@@ -1,5 +1,5 @@
 # Before you proceed
-> This user manual only applies to Rev 1.1 hardware. This hardware is used by firmware developers and a very limited number of testers. If it testing does not identify major issues, this hardware revsion will be the relase candidate.
+> This user manual only applies to Rev 1.1 hardware.
 
 > Read and understand this User Manual before attempting to install OCULA
 
@@ -11,14 +11,13 @@ OCULA is a device replacement for the HCS10017 uncomitted logic array (ULA) IC u
 ### Feature Details
 * OCULA-is-the-RAM mode
 * TTL RGB analogue video ouput
-* Simultanious DVI digital video output (640x480 @ 75Hz)
+* Simultanious DVI digital video output (multiple DVI modes)
 * Phi system clock generation (no motherboard clock circuit needed)
 
 ### Compatibility
 
 #### LOCI
 * Current OCULA firmware does not have the exact same MAP timing as the original ULA. RV1 adjustment on LOCI may be needed when changing from ULA to OCULA. An RV1 value for LOCI of 5 has been reported to work well for the first testers.
-* Current OCULA firmware does not put the screen data values on the bus that LOCI uses to sniff the display mode. Resuming applications may not work correctly.
 
 ### Hardware Revsions
 
@@ -31,11 +30,13 @@ Initial prototype hardware
 #### Rev 1.1
 Switch to PIVIC style FFC type display connector and lower cost 2MB flash device.
 
+##### Rev 1.1 Erratas
+* USB-C connector extends a little too close to MUX bridges for comfort.
+
 ### Hardware Limitiations
 * System clock generation doesn't start fast enough for Oric reset (manual reset may be needed)
 
 ### Firmware Limitiations
-* DVI output is limited to 640x480 at ca 65Hz.
 * Only OCULA-is-the-RAM mode has been implemented so far - requiring mux bridges
 
 ## OCULA RAM modes explained
@@ -118,11 +119,9 @@ clears the screen memory at boot
  0 - disable splash screen
  1 - enable spash screen
 
-SET DVI (0|1|2)     - Query or set display type for DVI output.
+SET DVI (num)       - Query or set display type for DVI output.
 SET DVI selects the display type for DVI output.
-  0 - 640x480 @ 60Hz <Currently ca 75Hz>
-  1 - 720x480 @ 60Hz <Not implemented>
-  2 - 720x576 @ 50Hz <Not implemented>
+  Run command to see DVI modes currently implemented.
 
 SET MODE (0|1)      - Selects how RAM works in the system
   0 - DRAM-is-the-RAM. Original ULA operation. <Not implemented>
@@ -151,17 +150,17 @@ Two diodes ensures power can only flow into OCULA, thus it is not possible to po
 > ***Experts only*** Do not attept this if uncertain. Solder bridge pads SW1 and SW2 on the underside of OCULA bypass the protection diodes. Connecting both bridges creates direct connection between Oric and USB power. 
 
 ### ULA Socket
-It is highly highly recommended to mount OCULA in a socket and not to solder it to the computer motherboard. The Rev 1.1 hardware is using turned pins to replicate the legs of of the original DIP-40 IC package. This is considered the best widely available option, but it is still a compromise and care should be taken when choosing how to mate OCULA with the Oric.
+Care should be taken when choosing how to mate OCULA with the Oric.
+
+THe ULA is often mounted in a socket from the factory, and it is common and recommended to install sockets when replacing IC devices in old machines. In the Oric-1 and Atmos computers the clearance between the PCB and the wedge shaped case is very low and using the common turned pin headers or extra sockets for interfacing OCULA with the motherboard socket, is very likely to not fit.
+
+The so far best solution to get close to compatible with original IC pins, is to create them from long pinned PCB stacking headers. These have flat pins in a more spring-like metal that serves this alternative application well. Not having additional spacers means they also provide the neccessary low-profile required to fit. 
 
 Turned pins are thicker than normal IC legs and will bend the leaves on single and dual leaf sockets. The socket may no longer work properly or at all with normal legged ICs after having had turned pins inserted. It may work fine with OCULA, but directly mounting OCULA in single or dual leaf sockets is not recommended because of the trouble it may cause later.
 
-* For new builds or restaurations _where permanent use of OCULA is expected_, round hole sockets is the best option.
-* For existing leaf based socket systems, or for situations where frequent insertion and removal of OCULA is expected, it is recommeded to use an extra (single or dual) leaf socket as adapter between OCULA and the motherboard socket. This basically gives OCULA thinner legs that are easier to insert/remove and are much more gentle on the motherboard socket.
-> The additional socket will also increase the chances of bad connections and the thinner legs are more prone to bending.
-> Oric cases have very limited height clearance. Check hights before choosing sockets.
 > Known issue - tester kit OCULA pins + socket does not clear case without case spacers
 
-Inserting OCULA in a leaf style socket for the first time has an increased risk of hitting the leaf pin poorly (hitting the pin body instead of the pin gap) and crumpling the pin into the socket, likely ruining the socket pin and possibly the socket. One method to increase the chance of a good insertion is to prepare the socket by inserting a turned pin-row into each rows of the socket. A pin-row can be freely guided to enter the leaf-pin gap instead of hitting the leaf-pin body, and afterwards the pin gap has been widened to reduce the risk of crumpling the pin.
+Inserting an OCULA with turned pins in a leaf style socket for the first time has an increased risk of hitting the leaf pin poorly (hitting the pin body instead of the pin gap) and crumpling the pin into the socket, likely ruining the socket pin and possibly the socket. One method to increase the chance of a good insertion is to prepare the socket by inserting a turned pin-row into each rows of the socket. A pin-row can be freely guided to enter the leaf-pin gap instead of hitting the leaf-pin body, and afterwards the pin gap has been widened to reduce the risk of crumpling the pin.
 > Tester-kit sockets have been prepared but may still be in danger of damaging the socket
 
 
