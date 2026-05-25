@@ -84,6 +84,8 @@ Wait until the drive becomes disconnected from the computer, or 10 seconds
 
 Project released firmwares can be downloaded from [https://github.com/sodiumlb/ocula-pivic-firmware/releases](https://github.com/sodiumlb/ocula-pivic-firmware/releases)
 
+> **Note** Project publish .UF2 files for both PIVIC and OCULA in the same releases. Only the .UF2 file named "ocula-firmware_version.uf2" is for OCULA.
+
 ## Configuration
 > In-device configuration has not been implemented yet. 
 
